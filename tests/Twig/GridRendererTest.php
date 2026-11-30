@@ -22,7 +22,7 @@ class GridRendererTest extends \PHPUnit\Framework\TestCase
             ->with($this->equalTo('grid'));
 
         $environment = $this->createMock(Environment::class);
-        $environment->method('mergeGlobals')->will($this->returnArgument(0));
+        $environment->method('getGlobals')->willReturn([]);
 
         $type = $this->getMockBuilder(ResolvedGridType::class)->disableOriginalConstructor()->getMock();
 
@@ -66,7 +66,7 @@ class GridRendererTest extends \PHPUnit\Framework\TestCase
         $type = $this->getMockBuilder(ResolvedElementType::class)->disableOriginalConstructor()->getMock();
 
         $environment = $this->createMock(Environment::class);
-        $environment->method('mergeGlobals')->will($this->returnArgument(0));
+        $environment->method('getGlobals')->willReturn([]);
 
         $renderer = new GridRenderer([$theme], $environment);
 
@@ -94,7 +94,7 @@ class GridRendererTest extends \PHPUnit\Framework\TestCase
         $type = $this->getMockBuilder(ResolvedElementType::class)->disableOriginalConstructor()->getMock();
 
         $environment = $this->createMock(Environment::class);
-        $environment->method('mergeGlobals')->will($this->returnArgument(0));
+        $environment->method('getGlobals')->willReturn([]);
 
         $renderer = new GridRenderer([$theme], $environment);
 
@@ -128,7 +128,7 @@ class GridRendererTest extends \PHPUnit\Framework\TestCase
         $type = $this->getMockBuilder(ResolvedElementType::class)->disableOriginalConstructor()->getMock();
 
         $environment = $this->createMock(Environment::class);
-        $environment->method('mergeGlobals')->will($this->returnArgument(0));
+        $environment->method('getGlobals')->willReturn([]);
 
         $renderer = new GridRenderer([$theme], $environment);
 
@@ -154,7 +154,7 @@ class GridRendererTest extends \PHPUnit\Framework\TestCase
         $type = $this->getMockBuilder(ResolvedElementType::class)->disableOriginalConstructor()->getMock();
 
         $environment = $this->createMock(Environment::class);
-        $environment->method('mergeGlobals')->will($this->returnArgument(0));
+        $environment->method('getGlobals')->willReturn([]);
 
         $renderer = new GridRenderer([$theme], $environment);
 

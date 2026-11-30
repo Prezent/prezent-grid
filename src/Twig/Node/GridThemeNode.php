@@ -2,6 +2,7 @@
 
 namespace Prezent\Grid\Twig\Node;
 
+use Twig\Attribute\YieldReady;
 use Twig\Compiler;
 use Twig\Node\Node;
 
@@ -13,11 +14,19 @@ use Twig\Node\Node;
  * @author Fabien Potencier <fabien@symfony.com>
  * @author Sander Marechal
  */
+#[YieldReady]
 class GridThemeNode extends Node
 {
     public function __construct(Node $grid, Node $resources, $lineno, $tag = null)
     {
-        parent::__construct(['grid' => $grid, 'resources' => $resources], [], $lineno, $tag);
+        $nodes = ['grid' => $grid, 'resources' => $resources];
+
+        // Since Twig 3.12 the parser sets the tag itself (through setNodeTag()) and passing it at all is deprecated
+        if (method_exists(Node::class, 'setNodeTag')) {
+            parent::__construct($nodes, [], $lineno);
+        } else {
+            parent::__construct($nodes, [], $lineno, $tag);
+        }
     }
 
     /**

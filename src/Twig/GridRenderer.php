@@ -222,7 +222,7 @@ class GridRenderer
         }
 
         $stack = new \SplStack();
-        $stack->push($this->environment->mergeGlobals($variables));
+        $stack->push($variables + $this->environment->getGlobals());
 
         $this->variableStack[$view]->push([
             'item' => $item,
@@ -251,7 +251,7 @@ class GridRenderer
 
         $this->blocks[$theme] = array_keys($theme->getBlocks());
 
-        if ($parent = $theme->getParent($this->environment->mergeGlobals([]))) {
+        if ($parent = $theme->getParent($this->environment->getGlobals())) {
             $this->loadBlocks($parent);
             $this->blocks[$theme] = array_merge($this->blocks[$theme], $this->blocks[$parent]);
         }
