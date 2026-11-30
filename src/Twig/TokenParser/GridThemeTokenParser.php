@@ -30,15 +30,15 @@ class GridThemeTokenParser extends AbstractTokenParser
         $lineno = $token->getLine();
         $stream = $this->parser->getStream();
 
-        $grid = $this->parser->getExpressionParser()->parseExpression();
+        $grid = $this->parseExpression();
 
         if ($this->parser->getStream()->test(Token::NAME_TYPE, 'with')) {
             $this->parser->getStream()->next();
-            $resources = $this->parser->getExpressionParser()->parseExpression();
+            $resources = $this->parseExpression();
         } else {
             $resources = new ArrayExpression([], $stream->getCurrent()->getLine());
             do {
-                $resources->addElement($this->parser->getExpressionParser()->parseExpression());
+                $resources->addElement($this->parseExpression());
             } while (!$stream->test(Token::BLOCK_END_TYPE));
         }
 
@@ -55,5 +55,19 @@ class GridThemeTokenParser extends AbstractTokenParser
     public function getTag()
     {
         return 'grid_theme';
+    }
+
+    /**
+     * Parse an expression through the parser itself, or through the expression parser before Twig 3.21
+     *
+     * @return Node
+     */
+    private function parseExpression()
+    {
+        if (method_exists($this->parser, 'parseExpression')) {
+            return $this->parser->parseExpression();
+        }
+
+        return $this->parser->getExpressionParser()->parseExpression();
     }
 }

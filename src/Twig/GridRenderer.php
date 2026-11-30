@@ -222,7 +222,7 @@ class GridRenderer
         }
 
         $stack = new \SplStack();
-        $stack->push($this->environment->mergeGlobals($variables));
+        $stack->push($variables + $this->environment->getGlobals());
 
         $this->variableStack[$view]->push([
             'item' => $item,
@@ -240,7 +240,9 @@ class GridRenderer
     private function loadBlocks(&$theme)
     {
         if (!($theme instanceof Template)) {
-            $theme = $this->environment->load($theme)->unwrap();
+            // Twig 3.29 requires the environment here and 3.30 deprecates calling it without;
+            // older versions ignore the extra argument.
+            $theme = $this->environment->load($theme)->unwrap($this->environment);
         }
 
         if (isset($this->blocks[$theme])) {
@@ -249,7 +251,7 @@ class GridRenderer
 
         $this->blocks[$theme] = array_keys($theme->getBlocks());
 
-        if ($parent = $theme->getParent($this->environment->mergeGlobals([]))) {
+        if ($parent = $theme->getParent($this->environment->getGlobals())) {
             $this->loadBlocks($parent);
             $this->blocks[$theme] = array_merge($this->blocks[$theme], $this->blocks[$parent]);
         }
