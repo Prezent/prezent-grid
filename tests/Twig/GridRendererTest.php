@@ -112,9 +112,9 @@ class GridRendererTest extends \PHPUnit\Framework\TestCase
             )->will($this->onConsecutiveCalls(
                 // Simulate a nested renderBlock()
                 $this->returnCallback(function () use ($renderer, $view) {
-                    $renderer->renderBlock('grid_widget', $view, [], []);
+                    return $renderer->renderBlock('grid_widget', $view, [], []);
                 }),
-                null
+                ''
             ));
 
         $renderer->renderBlock('grid_column', $view, [], ['foo' => 'overridden']);
