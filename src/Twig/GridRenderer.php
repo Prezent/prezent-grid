@@ -240,7 +240,9 @@ class GridRenderer
     private function loadBlocks(&$theme)
     {
         if (!($theme instanceof Template)) {
-            $theme = $this->environment->load($theme)->unwrap();
+            // Twig 3.29 requires the environment here and 3.30 deprecates calling it without;
+            // older versions ignore the extra argument.
+            $theme = $this->environment->load($theme)->unwrap($this->environment);
         }
 
         if (isset($this->blocks[$theme])) {

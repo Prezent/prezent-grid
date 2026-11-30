@@ -8,6 +8,7 @@ use Prezent\Grid\ResolvedElementType;
 use Prezent\Grid\ResolvedGridType;
 use Prezent\Grid\Twig\GridRenderer;
 use Twig\Environment;
+use Twig\Loader\ArrayLoader;
 use Twig\Template;
 
 class GridRendererTest extends \PHPUnit\Framework\TestCase
@@ -27,6 +28,34 @@ class GridRendererTest extends \PHPUnit\Framework\TestCase
 
         $renderer = new GridRenderer([$theme], $environment);
         $renderer->renderBlock('grid', new GridView($type), [], []);
+    }
+
+    public function testRenderBlockFromThemeName()
+    {
+        $environment = new Environment(new ArrayLoader([
+            'theme.html.twig' => '{% block grid %}rendered{% endblock %}',
+        ]));
+
+        $type = $this->getMockBuilder(ResolvedGridType::class)->disableOriginalConstructor()->getMock();
+
+        $deprecations = [];
+        set_error_handler(function ($errno, $message) use (&$deprecations) {
+            if (false !== strpos($message, 'unwrap')) {
+                $deprecations[] = $message;
+            }
+
+            return true;
+        }, E_USER_DEPRECATED);
+
+        try {
+            $renderer = new GridRenderer(['theme.html.twig'], $environment);
+            $output = $renderer->renderBlock('grid', new GridView($type), [], []);
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertSame('rendered', $output);
+        $this->assertSame([], $deprecations);
     }
 
     public function testVariables()
